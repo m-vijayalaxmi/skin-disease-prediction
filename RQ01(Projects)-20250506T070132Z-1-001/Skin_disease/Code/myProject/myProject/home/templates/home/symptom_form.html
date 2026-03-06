@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% block title %}Symptom Form{% endblock %}
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-indigo-100 via-purple-100 to-blue-100 py-16 px-6">
+    <div class="max-w-6xl mx-auto bg-white shadow-2xl rounded-3xl p-10 border border-indigo-200 grid grid-cols-1 md:grid-cols-2 gap-10">
+
+        <!-- Form Section -->
+        <div>
+            <h2 class="text-4xl font-extrabold text-indigo-700 mb-8 text-center">📝 Enter Symptoms</h2>
+            <form method="POST" class="space-y-6">
+                {% csrf_token %}
+
+                <select name="symptom1" required class="w-full p-3 border border-indigo-300 rounded-lg">
+                    <option value="">Select Symptom 1</option>
+                    <option>red patches</option>
+                    <option>blisters</option>
+                    <option>white spots</option>
+                    <option>painful lumps</option>
+                    <option>dark patches</option>
+                    <option>itchy rash</option>
+                    <option>redness</option>
+                    <option>scaly patches</option>
+                </select>
+
+                <select name="symptom2" class="w-full p-3 border border-indigo-300 rounded-lg">
+                    <option value="">Select Symptom 2</option>
+                    <option>itchy skin</option>
+                    <option>crusting</option>
+                    <option>loss of pigmentation</option>
+                    <option>pus discharge</option>
+                    <option>tanning</option>
+                    <option>ring-shaped lesion</option>
+                    <option>swelling</option>
+                    <option>dry skin</option>
+                </select>
+
+                <select name="symptom3" class="w-full p-3 border border-indigo-300 rounded-lg">
+                    <option value="">Select Symptom 3</option>
+                    <option>dryness</option>
+                    <option>burning sensation</option>
+                    <option>itching</option>
+                    <option>swelling</option>
+                    <option>pigmentation</option>
+                    <option>scaly border</option>
+                    <option>visible blood vessels</option>
+                    <option>thick skin</option>
+                </select>
+
+                <select name="age" class="w-full p-3 border border-indigo-300 rounded-lg">
+                    <option value="">Select Age Group</option>
+                    <option>child</option>
+                    <option>teen</option>
+                    <option>adult</option>
+                    <option>elderly</option>
+                </select>
+
+                <select name="gender" class="w-full p-3 border border-indigo-300 rounded-lg">
+                    <option value="">Select Gender</option>
+                    <option>male</option>
+                    <option>female</option>
+                    <option>any</option>
+                </select>
+
+                <select name="body_part" class="w-full p-3 border border-indigo-300 rounded-lg" required>
+                    <option value="">Select Body Part</option>
+                    <option>face</option>
+                    <option>arms</option>
+                    <option>legs</option>
+                    <option>cheeks</option>
+                    <option>lips</option>
+                </select>
+                
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-lg text-lg transition">
+                    🔍 Predict Disease
+                </button>
+            </form>
+        </div>
+
+        <!-- Result Section -->
+        <div class="flex flex-col justify-center items-center bg-indigo-50 rounded-2xl shadow-inner p-8 border border-indigo-100">
+            {% if prediction %}
+                <h3 class="text-3xl font-bold text-indigo-700 mb-6">🔮 Prediction</h3>
+                <p class="text-4xl font-extrabold text-indigo-900 mb-2">{{ prediction }}</p>
+                <p class="text-md text-gray-600 text-center mt-2">Based on your input symptoms</p>
+            {% else %}
+                <h3 class="text-2xl font-bold text-indigo-700 mb-6">🔎 Prediction will appear here</h3>
+                <p class="text-center text-gray-500">Fill the form and submit to view the result.</p>
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+{% endblock %}

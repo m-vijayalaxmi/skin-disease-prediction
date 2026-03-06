@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-yellow-50 to-white py-10 px-4">
+  <div class="max-w-2xl mx-auto bg-white p-10 rounded-3xl shadow-2xl border border-yellow-300">
+    <h2 class="text-3xl font-bold text-center text-yellow-700 mb-6">📸 Scan via Webcam</h2>
+    <div class="flex flex-col items-center gap-4">
+      <video id="video" width="320" height="240" autoplay class="rounded-xl border"></video>
+      <canvas id="canvas" width="320" height="240" class="hidden"></canvas>
+      <button id="capture" class="bg-yellow-600 text-white font-semibold px-6 py-2 rounded-xl hover:bg-yellow-700">
+        📷 Capture & Predict
+      </button>
+    </div>
+    <form id="uploadForm" method="POST" enctype="multipart/form-data" class="hidden">
+      {% csrf_token %}
+      <input type="file" name="webcam_image" id="webcam_input">
+      <button type="submit">Submit</button>
+    </form>
+    {% if image_url %}
+    <div class="mt-8 text-center">
+      <h3 class="text-xl font-semibold text-gray-700 mb-2">🖼️ Captured Image:</h3>
+      <img src="{{ image_url }}" class="mx-auto rounded-xl border shadow-md w-64 h-auto">
+      <h3 class="text-xl mt-4 font-semibold text-yellow-700">🧠 Prediction: <span class="text-gray-800">{{ prediction }}</span></h3>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+  const video = document.getElementById('video');
+  const canvas = document.getElementById('canvas');
+  const capture = document.getElementById('capture');
+  const uploadInput = document.getElementById('webcam_input');
+  const uploadForm = document.getElementById('uploadForm');
+
+  navigator.mediaDevices.getUserMedia({ video: true }).then(stream => {
+    video.srcObject = stream;
+  });
+
+  capture.addEventListener('click', () => {
+    const context = canvas.getContext('2d');
+    canvas.classList.remove('hidden');
+    context.drawImage(video, 0, 0, canvas.width, canvas.height);
+    canvas.toBlob(blob => {
+      const file = new File([blob], 'webcam_capture.jpg', { type: 'image/jpeg' });
+      const dataTransfer = new DataTransfer();
+      dataTransfer.items.add(file);
+      uploadInput.files = dataTransfer.files;
+      uploadForm.submit();
+    }, 'image/jpeg');
+  });
+</script>
+{% endblock %}
